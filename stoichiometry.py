@@ -208,7 +208,7 @@ class chemreaction:
                 print(f"{sym} is balanced!")
             else:
                 print(f"{sym} is not balanced.")
-
+                
         r_coeffs, p_coeffs = chemreaction.balance(react_list, product_list)
         lhs = chemreaction.format_side(r_coeffs, react_list)       
         rhs = chemreaction.format_side(p_coeffs, product_list)
