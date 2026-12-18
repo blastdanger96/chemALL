@@ -1,9 +1,15 @@
 import re
+<<<<<<< HEAD
 import math
 import numpy
 from typing import Dict
 from mendeleev import element
 import sympy as sp 
+=======
+from typing import Dict, List, Tuple
+import numpy as np
+from mendeleev import element
+>>>>>>> e0f3516ce0c3818a69c32b54d33c30570f4b643a
 
 class ChemFormulaParser:
     # Parsing chemical formulas including brackets
@@ -13,6 +19,7 @@ class ChemFormulaParser:
         Parsing chemical formula into element counts. 
         Ex:- ChemFormulaParser.parseform("K4[Fe(CN)6]") -> {'K': 4, 'Fe': 1, 'C': 6, 'N': 6}
         """
+<<<<<<< HEAD
         match = re.match(r"^(\d+)(.+)$", formula.strip())
         if match:
             first_coeff = int(match.group(1))
@@ -20,6 +27,8 @@ class ChemFormulaParser:
         else:
             first_coeff = 1
             formula_body = formula.strip()
+=======
+>>>>>>> e0f3516ce0c3818a69c32b54d33c30570f4b643a
 
         # Step 1:- Convert sq. brackets into standard parentheses
         formula = formula.replace('[','(')
@@ -93,7 +102,11 @@ class ChemFormulaParser:
             else:
                 i += 1
 
+<<<<<<< HEAD
         return {k: v*first_coeff for k, v in stack[0].items()}
+=======
+        return stack[0]
+>>>>>>> e0f3516ce0c3818a69c32b54d33c30570f4b643a
 
 class moleSolver:
     @staticmethod
@@ -119,6 +132,7 @@ class moleSolver:
 
         return atomic_no
 
+<<<<<<< HEAD
 class chemreaction:
     @staticmethod
     def balance(
@@ -173,12 +187,30 @@ class chemreaction:
         react_list = []
         product_list = []
 
+=======
+print("Hello, to the chemistry world!")
+molecule = input("Enter the formula of your compound of choice: ")
+print(ChemFormulaParser.parseformula(molecule))
+
+# FIXED: Changed calculate_molar_mass to molar_mass to match your function definition above
+print(f"Molar mass of {molecule}: {moleSolver.molar_mass(molecule)} g/mol")
+print("Atomic numbers", molecule, ":", moleSolver.atomic_no(molecule))
+
+class chemreaction:
+    @staticmethod
+    def chem_reaction():
+
+        dict_reactant = {}
+        dict_products = {}
+
+>>>>>>> e0f3516ce0c3818a69c32b54d33c30570f4b643a
         """elements = ChemFormulaParser.parseformula(formula)
         elements2 = ChemFormulaParser.parseformula(formula)"""
 
         noreactants = int(input("How many reactants do you have in your reaction?"))
         noproducts = int(input("How many products do you have in your reaction?"))
 
+<<<<<<< HEAD
         
 
         for _ in range(noreactants):
@@ -194,12 +226,33 @@ class chemreaction:
             parsed = ChemFormulaParser.parseformula(product)
             for sym, count in parsed.items():
                 dict_products[sym] = dict_products.get(sym, 0) + count
+=======
+        for reactants in range (noreactants):
+            reactants = input("Enter the reactant")
+            parsedreactants = ChemFormulaParser.parseformula(reactants)
+            for element, count in parsedreactants.items():
+                dict_reactant[element] = (
+                    dict_reactant.get(element, 0) + count
+                )
+                
+                #using dict_reactant[elements] = count is only possible for single compounds as it is prone to overwrites
+                # we use .get funct of dicts to prevent the code from crashing in case it tries to access an nonexistant key, which would have returned error
+            
+        for products in range (noproducts):
+            products = input("Enter the products")
+            parsedproducts = ChemFormulaParser.parseformula(products)
+            for element, count in parsedproducts.items():
+                dict_products[element] = (
+                    dict_products.get(element, 0)  + count
+                )
+>>>>>>> e0f3516ce0c3818a69c32b54d33c30570f4b643a
 
         print("Reactants present include:- ", dict_reactant)
         print("Products present include:- ", dict_products)
 
         #we will be using sets and specifically an operation function of it called union operation of sets (denoted in math by U but in python with |)
         all_elements = set(dict_reactant.keys()) | set(dict_products.keys())
+<<<<<<< HEAD
         for sym in all_elements:
             reactant_count = dict_reactant.get(sym, 0)
             product_count = dict_products.get(sym, 0)
@@ -225,3 +278,29 @@ if __name__ == "__main__":
     print("Atomic numbers", molecule, ":", moleSolver.atomic_no(molecule))
     chemreaction.chem_reaction()
 
+=======
+        
+        for element in all_elements:
+            reactant_count = dict_reactant.get(element, 0)
+            product_count = dict_products.get(element, 0)
+
+
+            if reactant_count == product_count:
+                print(f"{element}is balanced!")
+            else:
+                print(f"{element} is not balanced.")
+                
+        # Here we have used nested loops to prevent repetition by asking the user for input, and adding the number of moles to mol_products/reactants
+        # We can assume two cases, i) mol_products = mol_reactants and ii) mol_product != mole_reactants
+
+        """if moles_products == moles_reactants:
+            print("The reaction is already balanced!")
+        else:
+            print("The reaction is not balanced, hence we need to properly balance it using hit and trial method.")"""
+            
+                
+chemreaction.chem_reaction()
+
+
+            
+>>>>>>> e0f3516ce0c3818a69c32b54d33c30570f4b643a
